@@ -1,0 +1,28 @@
+{
+  "background_color": "#ece7db",
+  "description": "声の音程を鍵盤の光で確かめる詩吟コンダクター型の稽古アプリ。音程検出・ビブラート判定・採点・録音録画・後解析はすべて端末内で動作します。",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "/index.html",
+  "lang": "ja",
+  "name": "詩吟稽古アプリ",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "詩吟稽古",
+  "start_url": "/index.html",
+  "theme_color": "#a91e38"
+}
