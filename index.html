@@ -261,7 +261,7 @@
       /* keyboard */
       .kb{ margin-top:18px; }
       .kb-labels{ display:flex; justify-content:space-between; font-size:11px; font-weight:900; letter-spacing:.18em; color:#8a7440; padding:0 2px 6px; }
-      .main-row{ display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+      .main-row{ display:grid; grid-template-columns:repeat(10,1fr); gap:6px; margin-top:10px; }
       .key{
         font-family:inherit; cursor:pointer; border-radius:50%;
         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
@@ -291,7 +291,7 @@
       .key.voice-near{
         box-shadow:0 0 0 3px rgba(255,181,46,.5), 0 0 14px 3px rgba(255,181,46,.5), 0 4px 0 #b7a678;
       }
-      .sub-row{ display:grid; grid-template-columns:repeat(11,1fr); gap:6px; margin:10px 4.5% 0; }
+      .sub-row{ display:grid; grid-template-columns:repeat(11,1fr); gap:6px; margin:0 4.5% 0; }
       .sub-key{ aspect-ratio:1/1.05; }
       .sub-key .k-kanji{ font-size:clamp(8px,1.6vw,13px); }
       .sub-key .k-kana{ font-size:clamp(9px,1.8vw,14px); }
@@ -654,9 +654,9 @@
           <!-- keyboard -->
           <div class="kb">
             <div class="kb-labels"><span>◀ 低い（甲）</span><span>主列 ― 詩吟音階</span><span>高い（八） ▶</span></div>
-            <div class="main-row" id="mainRow"></div>
             <div class="sub-row" id="subRow" aria-label="副列（補助鍵）"></div>
-            <p class="kb-note">下段は副列（補助鍵）です。実物のコンダクターと同じく、レの音（二半）は主列ではなく副列にあります。声の判定の主役は主列で、副列の音に近いときは副列も小さく光ります。中央の黒い鍵が「三（ミ）」です。</p>
+            <div class="main-row" id="mainRow"></div>
+            <p class="kb-note">上段は副列（補助鍵）です。実物のコンダクターと同じく、レの音（二半）は主列ではなく副列（上の段）にあります。声の判定の主役は主列（下段）で、副列の音に近いときは副列も小さく光ります。下段・主列の中央の黒い鍵が「三（ミ）」です。</p>
           </div>
 
           <!-- graph -->
