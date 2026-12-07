@@ -769,6 +769,7 @@
           <li>本数は最初から<strong>8本</strong>になっています（「三（ミ）」＝ 659.3Hz）。基準は1本で「三」が 440Hz、本数が1つ上がるごとに半音上がります。</li>
           <li><strong>オクターブ補正は最初からON</strong>です。あなたの声域に合わせ、拾った声を1オクターブ高く判定します（約330Hzの声で「三」が光ります）。絶対音程で確かめたいときは、マイクの下のトグルをOFFにしてください。</li>
           <li>「マイクを開始」を押してマイクを許可し、声を出してください。最も近い主列の鍵が強く光り、液晶に音名・周波数・ズレ（セント）が表示されます。小さめの声でも拾えるよう感度を上げてあり、声が一瞬弱くなっても光は約0.5秒保持されるので、伸ばす音でもチカチカしにくくなっています。入力レベルは増幅後の拾い具合を表示します。力強く張った声で波形が割れた場合も、低域だけの信号や緩めた判定で自動的に再検出するので、そのまま出し続けてください。入力レベルが赤く張り付くときは音が割れている合図です。スマホを少し離すと、より安定します。持続音の途中で検出が一瞬だけ1オクターブ上下に跳ねても、光は元の音に留まるようになっています（本当にオクターブを移った場合は、約1秒続くと追従します）。</li>
+          <li><strong>歌っている間に画面が暗くなるのを防ぐ</strong>：マイク使用中（検出・録音・録画・採点中）は、対応ブラウザでは画面が暗くならないよう保持します。対応していないブラウザで暗くなる場合は、端末の設定で自動ロックまでの時間を長めに（または「なし」に）すると暗くなりません。</li>
           <li><strong>パソコンでマイクの許可が出ないとき</strong>は、マイク欄の下にある「マイクの許可が出ないときは（パソコン向け）」を開いてください。アプリ内の画面では許可が出ないこと、一度「ブロック」するとダイアログが二度と出ないこと、Windowsのマイク設定で止まることが主な原因で、それぞれの直し方を書いてあります。このページをChrome／Edgeで直接開くのが確実です。</li>
           <li>鍵盤の範囲（低・甲〜八）を大きく外れた音では、端の鍵を誤って光らせず、液晶に「範囲外」と表示します。範囲外の音が続くと表示の固定（ロック）は解除されるので、次に範囲内の声を出せばすぐその鍵が光り直します。万一、違う鍵に固定されたまま戻らないときも、範囲外の声や無音が約0.5秒続けば固定は解けます。</li>
           <li>セントが 0 に近いほど合っています。針が左なら低く、右なら高く出ています。±10セント以内を目安にすると安定します。</li>
@@ -1552,6 +1553,64 @@
         var history = []; // {t, midiFloat|null}
         var HISTORY_MS = 9000;
 
+        /* ---------- screen wake lock (歌っている間に画面を暗くしない) ---------- */
+        // Singing is hands-free: the user does not touch the screen
+        // while using the mic, so the device's auto-lock dims /
+        // sleeps the display after about a minute. While any
+        // mic-using activity is running (live detection, audio
+        // recording, video recording, scoring) hold a Screen Wake
+        // Lock so the display stays on; release it as soon as none
+        // of them are running. Browsers auto-release the lock when
+        // the page goes to the background, so visibilitychange
+        // re-acquires it on return when an activity is still
+        // running. Where the Wake Lock API is unavailable this is
+        // a silent no-op and the app keeps working normally (see
+        // the auto-lock note in 使い方).
+        var wakeLockSentinel = null;
+        var wakeLockRequesting = false;
+        function wakeLockNeeded(){
+          try {
+            if (state.micOn) return true;
+            if (typeof scoreState !== "undefined" && scoreState && scoreState.active) return true;
+            if (typeof aRec !== "undefined" && aRec && aRec.state !== "inactive") return true;
+            if (typeof vRec !== "undefined" && vRec && vRec.state !== "inactive") return true;
+          } catch (e) {}
+          return false;
+        }
+        function acquireWakeLock(){
+          if (wakeLockSentinel || wakeLockRequesting) return;
+          if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+          if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") return;
+          wakeLockRequesting = true;
+          try {
+            navigator.wakeLock.request("screen").then(function(sentinel){
+              wakeLockRequesting = false;
+              if (!wakeLockNeeded()){
+                try { sentinel.release(); } catch (e) {}
+                return;
+              }
+              wakeLockSentinel = sentinel;
+              try {
+                sentinel.addEventListener("release", function(){
+                  if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+                });
+              } catch (e) {}
+            }).catch(function(){ wakeLockRequesting = false; });
+          } catch (e) { wakeLockRequesting = false; }
+        }
+        function releaseWakeLock(){
+          if (!wakeLockSentinel) return;
+          var s = wakeLockSentinel;
+          wakeLockSentinel = null;
+          try { var p = s.release(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+        }
+        function updateWakeLock(){
+          if (wakeLockNeeded()) acquireWakeLock(); else releaseWakeLock();
+        }
+        document.addEventListener("visibilitychange", function(){
+          if (document.visibilityState === "visible") updateWakeLock();
+        });
+
         function setMicUi(on, statusText, isErr){
           var btn = $("micBtn");
           btn.classList.toggle("live", on);
@@ -1618,6 +1677,7 @@
         }
         function micFail(err, lcdText){
           state.micOn = false; micRequesting = false;
+          updateWakeLock();
           var msg = micFailMessage(err);
           setMicUi(false, msg, true);
           setLcdIdle(lcdText || "マイク許可なし");
@@ -1709,6 +1769,7 @@
               micComp.connect(levelAnalyser);
               state.micOn = true; displayMidi = null; pendingMidi = null; pendingCount = 0; octPendingMidi = null; octPendingSince = 0; octPendingLast = 0; octHits = 0; octOlds = 0; octOldSince = 0; oorSince = 0; lockMidis = []; recentMidis = []; history = []; lastLitMain = null; if (typeof vibMarks !== "undefined" && vibMarks) vibMarks.length = 0;
               setMicUi(true, "聞き取り中です。声を出すと、近い鍵が光ります。");
+              updateWakeLock();
               loop();
             })
             .catch(function(err){
@@ -1752,6 +1813,7 @@
           var ch = $("clipHint"); if (ch) ch.hidden = true;
           setMicUi(false, "マイクを止めました。鍵盤タップだけでも使えます。");
           setLcdIdle("マイク待機中");
+          updateWakeLock();
         }
 
         function clearVoiceLights(){
@@ -2688,6 +2750,7 @@
         function scoreStart(){
           if (scoreState.active) return;
           scoreState.active = true;
+          updateWakeLock();
           scoreState.samples = [];
           scoreState.startedAt = performance.now();
           scoreState.lastPushT = 0;
@@ -2709,6 +2772,7 @@
         function scoreStop(){
           if (!scoreState.active) return;
           scoreState.active = false;
+          updateWakeLock();
           if (scoreState.timer) clearInterval(scoreState.timer), scoreState.timer = null;
           var btn = $("scoreBtn");
           if (btn){ btn.textContent = "採点開始"; btn.classList.remove("recording"); }
@@ -3204,6 +3268,7 @@
             catch (e){ aSetStatus("録音を開始できませんでした（この環境の録音形式に未対応の可能性があります）。", true); if (own) stream.getTracks().forEach(function(t){ t.stop(); }); return; }
             aRec.ondataavailable = function(ev){ if (ev.data && ev.data.size) aChunks.push(ev.data); };
             aRec.onstop = function(){
+              updateWakeLock();
               if (aTimer) clearInterval(aTimer), aTimer = null;
               $("recAudioDot").classList.remove("on");
               var btn = $("recAudioBtn"); btn.textContent = "● 録音を開始"; btn.classList.remove("recording"); btn.disabled = false;
@@ -3228,6 +3293,7 @@
               aRec = null;
             };
             aRec.start(500);
+            updateWakeLock();
             aStart = performance.now(); aTick(); aTimer = setInterval(aTick, 250);
             $("recAudioDot").classList.add("on");
             var b = $("recAudioBtn"); b.textContent = "■ 録音を停止"; b.classList.add("recording");
@@ -3394,6 +3460,7 @@
           catch (e){ vSetStatus("録画を開始できませんでした（この環境の録画形式に未対応の可能性があります）。録音のみお試しください。", true); cleanupVideoStreams(); return; }
           vRec.ondataavailable = function(ev){ if (ev.data && ev.data.size) vChunks.push(ev.data); };
           vRec.onstop = function(){
+            updateWakeLock();
             if (vTimer) clearInterval(vTimer), vTimer = null;
             $("recVideoDot").classList.remove("on");
             var btn = $("recVideoBtn"); btn.textContent = "● 録画を開始"; btn.classList.remove("recording"); btn.disabled = false;
@@ -3423,6 +3490,7 @@
           cv.classList.add("show");
           vStart = performance.now(); drawRecFrame(); recLoop();
           vRec.start(500);
+          updateWakeLock();
           vTick(); vTimer = setInterval(vTick, 250);
           $("recVideoDot").classList.add("on");
           var b = $("recVideoBtn"); b.textContent = "■ 録画を停止"; b.classList.add("recording");
