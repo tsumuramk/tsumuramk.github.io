@@ -261,7 +261,7 @@
       /* keyboard */
       .kb{ margin-top:18px; }
       .kb-labels{ display:flex; justify-content:space-between; font-size:11px; font-weight:900; letter-spacing:.18em; color:#8a7440; padding:0 2px 6px; }
-      .main-row{ display:grid; grid-template-columns:repeat(11,1fr); gap:6px; }
+      .main-row{ display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
       .key{
         font-family:inherit; cursor:pointer; border-radius:50%;
         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
@@ -291,7 +291,7 @@
       .key.voice-near{
         box-shadow:0 0 0 3px rgba(255,181,46,.5), 0 0 14px 3px rgba(255,181,46,.5), 0 4px 0 #b7a678;
       }
-      .sub-row{ display:grid; grid-template-columns:repeat(10,1fr); gap:6px; margin:10px 4.5% 0; }
+      .sub-row{ display:grid; grid-template-columns:repeat(11,1fr); gap:6px; margin:10px 4.5% 0; }
       .sub-key{ aspect-ratio:1/1.05; }
       .sub-key .k-kanji{ font-size:clamp(8px,1.6vw,13px); }
       .sub-key .k-kana{ font-size:clamp(9px,1.8vw,14px); }
@@ -656,7 +656,7 @@
             <div class="kb-labels"><span>◀ 低い（甲）</span><span>主列 ― 詩吟音階</span><span>高い（八） ▶</span></div>
             <div class="main-row" id="mainRow"></div>
             <div class="sub-row" id="subRow" aria-label="副列（補助鍵）"></div>
-            <p class="kb-note">下段は副列（補助鍵）です。声の判定の主役は主列で、副列の音に近いときは副列も小さく光ります。中央の黒い鍵が「三（ミ）」です。</p>
+            <p class="kb-note">下段は副列（補助鍵）です。実物のコンダクターと同じく、レの音（二半）は主列ではなく副列にあります。声の判定の主役は主列で、副列の音に近いときは副列も小さく光ります。中央の黒い鍵が「三（ミ）」です。</p>
           </div>
 
           <!-- graph -->
@@ -798,12 +798,13 @@
 
         /* ---------- note data ---------- */
         // main row: low -> high. midi is the pitch at 1-hon (shift 0), before fine tune.
+        // Matches the real conductor in the user's photo: the main row
+        // has no 二半 key — レ (midi 67) lives on the upper (sub) row.
         var MAIN = [
           { kanji:"低", sub:"甲", kana:"ミ",   west:"A",  midi:57, color:"cream" },
           { kanji:"乙", sub:"",   kana:"ラ",   west:"D",  midi:62, color:"tan"   },
           { kanji:"一", sub:"",   kana:"シ",   west:"E",  midi:64, color:"tan"   },
           { kanji:"二", sub:"",   kana:"ド",   west:"F",  midi:65, color:"cream" },
-          { kanji:"二半", sub:"", kana:"レ",   west:"G",  midi:67, color:"cream" },
           { kanji:"三", sub:"",   kana:"ミ",   west:"A",  midi:69, color:"black" },
           { kanji:"三半", sub:"", kana:"ファ", west:"B♭", midi:70, color:"cream" },
           { kanji:"五", sub:"",   kana:"ラ",   west:"D",  midi:74, color:"tan"   },
@@ -817,6 +818,7 @@
           { kana:"ド",   west:"C",  midi:60 },
           { kana:"ド♯", west:"C♯", midi:61 },
           { kana:"ファ♯", west:"F♯", midi:66 },
+          { kanji:"二半", kana:"レ",   west:"G",  midi:67 },
           { kana:"ソ♯", west:"G♯", midi:68 },
           { kana:"シ",   west:"B",  midi:71 },
           { kana:"ド",   west:"C",  midi:72 },
@@ -879,8 +881,9 @@
             b.type = "button";
             b.className = "key sub-key key-cream";
             b.dataset.kind = "sub"; b.dataset.index = i;
-            b.setAttribute("aria-label", "副列 " + n.kana);
-            b.innerHTML = '<span class="k-kanji">副</span><span class="k-kana"></span>';
+            b.setAttribute("aria-label", "副列 " + (n.kanji ? n.kanji + " " : "") + n.kana);
+            b.innerHTML = '<span class="k-kanji"></span><span class="k-kana"></span>';
+            b.querySelector(".k-kanji").textContent = n.kanji || "副";
             b.querySelector(".k-kana").textContent = n.kana;
             b.addEventListener("click", function(){ tapKey(b, n.midi); });
             subRow.appendChild(b);
@@ -903,7 +906,7 @@
               b.setAttribute("aria-pressed","true");
               refreshPitchLabels();
               playTone(freqOf(69), 0.9); // 三 を鳴らして新しい基準を確認
-              flashKey(MAIN[5].el);
+              flashKey(MAIN[4].el);
             });
             honGrid.appendChild(b);
           });
@@ -976,7 +979,7 @@
             setLcdNote(n.kanji, n.kana, westName(midi + state.shift), freqOf(midi), 0, false);
           } else {
             for (i = 0; i < SUB.length; i++) if (SUB[i].midi === midi) n = SUB[i];
-            if (n) setLcdNote("副", n.kana, westName(midi + state.shift), freqOf(midi), null, false);
+            if (n) setLcdNote(n.kanji || "副", n.kana, westName(midi + state.shift), freqOf(midi), null, false);
           }
         }
 
@@ -2856,10 +2859,10 @@
           }
           var anchorColor = "rgba(223,228,255,.85)";
           tryLabel("低ミ", yOf(MAIN[0].midi + state.shift), anchorColor);
-          tryLabel("三ミ", yOf(MAIN[5].midi + state.shift), "#ffd34d");
+          tryLabel("三ミ", yOf(MAIN[4].midi + state.shift), "#ffd34d");
           tryLabel("八ミ", yOf(MAIN[MAIN.length - 1].midi + state.shift), anchorColor);
           MAIN.forEach(function(n, i){
-            if (i === 0 || i === 5 || i === MAIN.length - 1) return;
+            if (i === 0 || i === 4 || i === MAIN.length - 1) return;
             tryLabel(n.kana, yOf(n.midi + state.shift), "rgba(223,228,255,.6)");
           });
           // trace
@@ -3354,7 +3357,7 @@
             c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + gw, y); c.stroke();
           });
           c.font = "13px sans-serif";
-          [["低ミ", MAIN[0]], ["三ミ", MAIN[5]], ["八ミ", MAIN[MAIN.length - 1]]].forEach(function(pair){
+          [["低ミ", MAIN[0]], ["三ミ", MAIN[4]], ["八ミ", MAIN[MAIN.length - 1]]].forEach(function(pair){
             c.fillStyle = pair[1].midi === 69 ? "#ffd34d" : "rgba(223,228,255,.85)"; c.textAlign = "right";
             c.fillText(pair[0], gx - 8, yOf(pair[1].midi + state.shift) + 4); c.textAlign = "left";
           });
@@ -3838,7 +3841,7 @@
             c.textAlign = "left";
           }
           tryLabel("低ミ", yOf(MAIN[0].midi + snap.shift), "rgba(223,228,255,.85)");
-          tryLabel("三ミ", yOf(MAIN[5].midi + snap.shift), "#ffd34d");
+          tryLabel("三ミ", yOf(MAIN[4].midi + snap.shift), "#ffd34d");
           tryLabel("八ミ", yOf(MAIN[MAIN.length - 1].midi + snap.shift), "rgba(223,228,255,.85)");
           // trace
           function drawTrace(filterStatus, color, widthPx, shadow){
@@ -4257,8 +4260,8 @@
           $("fineVal").textContent = (state.fine > 0 ? "+" : state.fine < 0 ? "−" : "±") + Math.abs(state.fine) + " ¢";
           refreshPitchLabels();
         });
-        $("timbre").addEventListener("change", function(){ playTone(freqOf(69), 0); flashKey(MAIN[5].el); });
-        $("reverb").addEventListener("change", function(){ playTone(freqOf(69), 0); flashKey(MAIN[5].el); });
+        $("timbre").addEventListener("change", function(){ playTone(freqOf(69), 0); flashKey(MAIN[4].el); });
+        $("reverb").addEventListener("change", function(){ playTone(freqOf(69), 0); flashKey(MAIN[4].el); });
         $("power").addEventListener("change", function(e){
           state.power = e.target.checked;
           $("device").classList.toggle("off", !state.power);
