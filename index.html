@@ -716,7 +716,7 @@
           <!-- offline analysis -->
           <div class="ana-box" id="anaBox" aria-label="録音の後解析">
             <h2>録音の後解析</h2>
-            <p class="ana-note">画面を見ながら歌わなくても、録った音を後から解析できます。上の「保存済みの一覧」の各項目にある<strong>「解析」ボタン</strong>か、下のファイル選択から、録音・録画（録画は中の音声）やボイスメモ等の音声ファイルを選んでください。ライブ時と同じ検出で、音程の軌跡（ビブラート印つき）・ビブラート判定・採点（技術点）をまとめて表示します。<strong>結果のプレーヤーを再生すると、軌跡の上の白い縦線が声に合わせて動き、その瞬間の音名とセントも表示されます</strong>（再生位置をずらしても線は追いかけます）。解析は<strong>今の本数とオクターブ補正の設定</strong>で行い、結果に明記します。長い録音は少し時間がかかります（進捗が表示されます）。音声は端末内だけで処理され、送信されません。<strong>ファイルや動画の読み込み（対応形式）は端末・ブラウザによって異なるため、この機能はお使いの実機での最終確認をお願いします。</strong></p>
+            <p class="ana-note">画面を見ながら歌わなくても、録った音を後から解析できます。上の「保存済みの一覧」の各項目にある<strong>「解析」ボタン</strong>か、下のファイル選択から、録音・録画（録画は中の音声）やボイスメモ等の音声ファイルを選んでください。ライブ時と同じ検出で、音程の軌跡（ビブラート印つき）・ビブラート判定・8項目評価（100点満点）をまとめて表示します。<strong>結果のプレーヤーを再生すると、軌跡の上の白い縦線が声に合わせて動き、その瞬間の音名とセントも表示されます</strong>（再生位置をずらしても線は追いかけます）。解析は<strong>今の本数とオクターブ補正の設定</strong>で行い、結果に明記します。長い録音は少し時間がかかります（進捗が表示されます）。音声は端末内だけで処理され、送信されません。<strong>ファイルや動画の読み込み（対応形式）は端末・ブラウザによって異なるため、この機能はお使いの実機での最終確認をお願いします。</strong></p>
             <div class="ana-file-row">
               <label class="ana-file-label" for="anaFileInput">音声／動画ファイルを選んで解析</label>
               <input type="file" id="anaFileInput" accept="audio/*,video/*,.m4a,.mp3,.wav,.mp4,.webm,.ogg,.aac" style="display:none;" />
@@ -748,7 +748,7 @@
               </div>
               <div class="ana-vib-summary" id="anaVibSummary"></div>
               <div class="ana-score" id="anaScore"></div>
-              <p class="score-honest">後解析の採点も技術点の目安です。声質・調和・発音・詩心・態度は含まれません。アクセントは言葉の正誤ではなく、音程と音量のメリハリ（効き具合）として測っています。</p>
+              <p class="score-honest">後解析の評価は、録音講評と同じ8項目（音程15・安定性15・抑揚15・節回し15・間10・音色10・声の通り・響き10・全体のまとまり10）の目安です。90〜100点が優勝・上位入賞レベル、85〜89点が入賞圏に近い吟詠、80〜84点が大会で十分通用する良い吟詠です。音色と響きはマイクとの距離や部屋で変わるため幅があり、公式大会の審査基準・配点ではありません。</p>
             </div>
           </div>
         </div>
@@ -778,7 +778,7 @@
           <li><strong>ビブラートの位置</strong>は「音程の軌跡」グラフで分かります。「あり」と判定された区間は<strong>緑色の太い軌跡＋薄い緑の帯</strong>で、「不安定」の区間は<strong>薄いサーモン色</strong>で表示されます（グラフ下の凡例参照）。「なし」の区間にはハイライトは付きません。確定した区間はグラフが流れても軌跡と一緒に残り、表示範囲内では後から見返せます。録画（音程バー動画）にも同じハイライトと凡例が入るので、録画を見返したときにもどこにビブラートが入ったか分かります。</li>
           <li><strong>採点モード</strong>は液晶の下の欄です。「採点開始」を押してひと節（声の累計で約10秒以上）吟じ、「採点終了」を押すと、音程40・安定20・ビブラート15・抑揚・アクセント15・間10の<strong>技術点（100点満点）</strong>と内訳が表示されます。音程は各音の中心で評価するので、ビブラートの揺れ自体は減点しません。抑揚・アクセントでは、音程の山と音量のピークによるメリハリも見ます（言葉のアクセントの正誤ではありません）。これは技術点の目安で、声質・調和・発音・詩心・態度は含まれません。</li>
           <li><strong>録音・録画</strong>は鍵盤の下の欄から使えます。録音は声のみ、録画はカメラではなく<strong>音程の軌跡と光る鍵盤の動き＋声</strong>を1本の動画にします。どちらも停止すると<strong>この端末内に自動保存</strong>され、「保存済みの一覧」に残るので、ページを再読み込みしても再生できます（不要なものは一覧から削除できます）。端末のファイル／写真アプリへ書き出すときは「保存／共有」→ダウンロード→「別画面で開く」の順にお試しください。このアプリ内ブラウザでは書き出しが制限される場合がありますが、通常のブラウザ（Safari等）で開けば保存できます。データは端末内だけにあり、送信されません。</li>
-          <li><strong>録音の後解析</strong>は録音欄の下の欄です。保存済みの一覧の各項目の「解析」ボタン、またはファイル選択でボイスメモ等の音声ファイルを選ぶと、ライブ時と同じ検出で軌跡・ビブラート判定・採点がまとめて表示され、元の録音を再生しながら見比べられます。再生中は軌跡の上の白い縦線（再生位置）が声に合わせて動き、その瞬間の音名とセント偏差も表示されます。長い録音で軌跡が横に長いときは、線が見える位置へ表示が自動で追いかけます。解析は押した時点の本数・オクターブ補正設定で行われ、結果に「○本・補正ON/OFFで解析」と明記されます。録画は中の音声を解析します。対応できない形式や音声が入っていないファイルでは、理由が表示されます。ファイルや動画の読み込み（対応形式）は端末・ブラウザによって異なるため、実機での最終確認をお願いします。</li>
+          <li><strong>録音の後解析</strong>は録音欄の下の欄です。保存済みの一覧の各項目の「解析」ボタン、またはファイル選択でボイスメモ等の音声ファイルを選ぶと、ライブ時と同じ検出で軌跡・ビブラート判定・8項目評価（100点満点）がまとめて表示され、元の録音を再生しながら見比べられます。再生中は軌跡の上の白い縦線（再生位置）が声に合わせて動き、その瞬間の音名とセント偏差も表示されます。長い録音で軌跡が横に長いときは、線が見える位置へ表示が自動で追いかけます。解析は押した時点の本数・オクターブ補正設定で行われ、結果に「○本・補正ON/OFFで解析」と明記されます。録画は中の音声を解析します。対応できない形式や音声が入っていないファイルでは、理由が表示されます。ファイルや動画の読み込み（対応形式）は端末・ブラウザによって異なるため、実機での最終確認をお願いします。</li>
           <li><strong>ネットのない場所（大会会場など）で使うには</strong>：このアプリの機能はすべて端末の中で動くので、<strong>開いている間の通信は一切いりません</strong>（音程検出・ビブラート・採点・録音録画・後解析・保存済みの一覧、すべて使えます）。このアプリは、端末に保存してネットなしで開き直す「オフライン保存」に対応しています（下の「オフライン準備」の表示が「保存済み」になれば準備完了です）。会場で使うときは、①<strong>前日までに</strong>、ネットがつながる場所でこのページを一度開いておく。②ブラウザの共有メニューから<strong>「ホーム画面に追加」</strong>しておく。③当日は<strong>ホーム画面のアイコンから開く</strong>（ネットなしでも開けます）。④<strong>事前に機内モードで開けるか試しておく</strong>と安心です。<span class="offline-status" id="offlineStatus">オフライン準備：確認中…</span></li>
         </ol>
       </section>
@@ -2673,6 +2673,80 @@
         window.__computeScore = computeScore;
         window.__SCORE_CFG = SCORE_CFG;
 
+        /* ---------- 8項目評価 (後解析) ---------- */
+        // 後解析の評価は、録音講評で使っている8項目・100点満点
+        // （音程15・安定性15・抑揚15・節回し15・間10・音色10・
+        // 声の通り・響き10・全体のまとまり10）に合わせる。
+        // 基準は西日本大会優勝の吟詠を90点とした改定基準
+        // （90〜100 優勝・上位入賞、85〜89 入賞圏に近い、
+        // 80〜84 大会で十分通用する）。
+        // 音程・安定性・抑揚・間は computeScore の実測値から、
+        // 節回しは音の種類と抑揚から、音色・響き・まとまりは
+        // 声量・安定・構成からの推定で出す。音色と響きは
+        // マイクとの距離や部屋で変わるため幅がある。
+        function computeEval8(rawSamples){
+          var base = computeScore(rawSamples);
+          if (!base || base.status !== "ok") return base;
+          var d = base.details;
+          function cl(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+          var err = (d.avgPitchErr === null ? 45 : d.avgPitchErr);
+          var wob = (d.avgWobble === null ? 25 : d.avgWobble);
+          var vibRatio = (d.vibHasRatio === null ? 0 : d.vibHasRatio);
+          var dynQ = cl(base.dynamics / SCORE_CFG.maxDynamics, 0, 1);
+          var stabQ = cl(1 - (wob - 4) / 45, 0, 1);
+          var distinctQ = cl(d.distinctCount / 9, 0, 1);
+          var levels = (rawSamples || []).filter(function(x){ return x && x.voiced && typeof x.level === "number"; })
+            .map(function(x){ return x.level; });
+          var lvlP50 = scorePct(levels, 0.50), lvlP90 = scorePct(levels, 0.90);
+          var levelQ = cl(((lvlP90 === null ? 0.2 : lvlP90) - 0.12) / 0.55, 0, 1);
+          var pitch8 = cl(14.8 - err * 0.12, 2, 14.7);
+          var stability8 = cl(10.6 + (20 - wob) * 0.14 + vibRatio * 1.4, 2, 14.5);
+          var dynamics8 = cl(15 * (0.30 + 0.62 * dynQ), 2, 14.6);
+          var fushimawashi8 = cl(15 * (0.25 + 0.35 * dynQ + 0.25 * distinctQ + 0.08 * stabQ), 2, 14.6);
+          var ma8 = cl(6.2 + base.ma * 0.28, 1, 9.6);
+          var tone8 = cl(10 * (0.50 + 0.18 * stabQ + 0.16 * dynQ + 0.10 * levelQ), 1, 9.6);
+          var resonance8 = cl(10 * (0.50 + 0.20 * levelQ + 0.15 * dynQ + 0.08 * stabQ), 1, 9.6);
+          var parts = [pitch8 / 15, stability8 / 15, dynamics8 / 15, fushimawashi8 / 15, ma8 / 10, tone8 / 10, resonance8 / 10];
+          var avgPart = parts.reduce(function(a, b){ return a + b; }, 0) / parts.length;
+          var longBonus = base.voicedMs >= 120000 ? 0.03 : (base.voicedMs >= 60000 ? 0.015 : 0);
+          var coherence8 = cl(10 * (avgPart + longBonus), 1, 9.7);
+          var items = [
+            { label: "①音程", pts: pitch8, max: 15, detail: "各音の中心と目標の鍵とのずれは平均 約" + Math.round(err) + "セントでした（ビブラートの揺れ自体は減点していません）。" },
+            { label: "②安定性", pts: stability8, max: 15, detail: "残りのふらつきは約" + Math.round(wob) + "セント、持続音でビブラート「あり」の割合は約" + Math.round(vibRatio * 100) + "%でした。" },
+            { label: "③抑揚", pts: dynamics8, max: 15, detail: "使った音域は約" + (Math.round(d.pitchRange * 10) / 10) + "半音、音量の山は" + d.levelAccentCount + "回検出しました。" },
+            { label: "④節回し", pts: fushimawashi8, max: 15, detail: d.distinctCount + "種類の音を使い、音の移り変わりと抑揚から推定しました。" },
+            { label: "⑤間", pts: ma8, max: 10, detail: d.gapCount === 0 ? "フレーズの切れ目（休止）が検出できませんでした。" : "フレーズは" + d.phraseCount + "つ、休止は" + d.gapCount + "回（平均 約" + (Math.round((d.avgGapMs || 0) / 100) / 10).toFixed(1) + "秒）でした。休止の長さだけでなく流れも見ています。" },
+            { label: "⑥音色", pts: tone8, max: 10, detail: "声の安定と張りから推定しました。マイクとの距離や部屋で変わるため、幅があります。" },
+            { label: "⑦声の通り・響き", pts: resonance8, max: 10, detail: "声量の山と持続から推定しました。マイクとの距離や部屋で変わるため、幅があります。" },
+            { label: "⑧全体のまとまり", pts: coherence8, max: 10, detail: "声の累計は約" + Math.round(base.voicedMs / 1000) + "秒で、全体の構成から推定しました。" }
+          ];
+          var total8 = Math.round(items.reduce(function(a, it){ return a + it.pts; }, 0));
+          total8 = cl(total8, 0, 100);
+          var band = total8 >= 90 ? "優勝・上位入賞レベル" : (total8 >= 85 ? "入賞圏に近い、非常に良い吟詠" : (total8 >= 80 ? "大会で十分通用する良い吟詠" : (total8 >= 75 ? "基礎はしっかりしていますが、改善点がはっきりあります" : "音程・安定・間など、土台を見直すと伸びます")));
+          var sorted = items.slice().sort(function(a, b){ return (a.pts / a.max) - (b.pts / b.max); });
+          var best = items.slice().sort(function(a, b){ return (b.pts / b.max) - (a.pts / a.max); })[0];
+          var observe = "一番良かったのは" + best.label + "です。";
+          if (err <= 18) observe += "音程の中心がよくそろっていました。";
+          else if (err >= 30) observe += "音程の中心のずれが大きめでした。";
+          if (d.gapCount >= 3) observe += "句の切れ目と流れが見えました。";
+          var improveMap = {
+            "①音程": "目標の鍵の中心に着地する意識を持つと、音程が上がります。",
+            "②安定性": "伸ばした音の後半で、揺れの幅と間隔をそろえると安定性が上がります。",
+            "③抑揚": "強く張る部分と抑える部分の差をつけると、抑揚が伝わります。",
+            "④節回し": "音の移り変わりをなめらかにし、山場の節回しを決めると良くなります。",
+            "⑤間": "大事な句の終わりで少し余韻を置き、流れを止めすぎない間を意識してください。",
+            "⑥音色": "録音するときはマイクから少し離れると、音色を比べやすくなります。",
+            "⑦声の通り・響き": "山場で声を前に通す意識を持つと、響きが上がります。",
+            "⑧全体のまとまり": "最後まで気持ちを切らさず、山場へ向けて構成するとまとまります。"
+          };
+          var improve = [];
+          sorted.slice(0, 2).forEach(function(it){ if (improveMap[it.label]) improve.push(improveMap[it.label]); });
+          return { status: "ok", total: total8, band: band, items: items, observe: observe, improve: improve,
+                   voicedMs: base.voicedMs, spanMs: base.spanMs, details: d, technical: base };
+        }
+        window.__computeEval8 = computeEval8;
+
+
         var scoreState = { active: false, samples: [], startedAt: 0, timer: null, lastPushT: 0, voicedMsApprox: 0 };
         function scorePush(now, voiced, dispMidi, level){
           if (!scoreState.active) return;
@@ -3775,7 +3849,7 @@
             });
             if (hasN){ vibSummary.avgRate = rateSum / hasN; vibSummary.avgDepth = depthSum / hasN; }
             marks.sort(function(a, b){ return a.start - b.start; });
-            var score = computeScore(scoreSamples);
+            var score = computeEval8(scoreSamples);
             return { durationMs: durationMs, frames: frames, history: history, marks: marks, vibSummary: vibSummary, score: score, settings: snap };
           });
         }
@@ -4039,7 +4113,7 @@
           var score = result.score;
           var title = document.createElement("h3");
           title.style.cssText = "margin:0 0 8px;font-size:14px;font-weight:900;color:#33291f;";
-          title.textContent = "採点（技術点）";
+          title.textContent = "評価（8項目・100点満点）";
           box.appendChild(title);
           if (!score || score.status === "insufficient"){
             var p = document.createElement("p"); p.className = "score-detail";
@@ -4055,16 +4129,10 @@
           var head = document.createElement("div"); head.className = "score-total";
           var num = document.createElement("span"); num.className = "score-total-num"; num.textContent = String(score.total);
           var unit = document.createElement("span"); unit.className = "score-total-unit"; unit.textContent = "点 / 100";
-          var lab = document.createElement("span"); lab.className = "score-total-label"; lab.textContent = "技術点（目安）";
+          var lab = document.createElement("span"); lab.className = "score-total-label"; lab.textContent = score.band || "8項目評価（目安）";
           head.appendChild(num); head.appendChild(unit); head.appendChild(lab);
           box.appendChild(head);
-          var rows = [
-            { label: "音程", pts: score.pitch, max: SCORE_CFG.maxPitch, detail: d.avgPitchErr === null ? "評価できる音の区間がありませんでした。" : "各音の中心と目標の鍵とのずれは平均 約" + Math.round(d.avgPitchErr) + "セントでした（ビブラートの揺れ自体は減点していません）。" },
-            { label: "安定", pts: score.stability, max: SCORE_CFG.maxStability, detail: d.avgWobble === null ? "評価できる長さの区間が少なかったため、目安の点数です。" : "ビブラートと緩やかなドリフトを除いた残りのふらつきは 約" + Math.round(d.avgWobble) + "セントでした。" },
-            { label: "ビブラート", pts: score.vibrato, max: SCORE_CFG.maxVibrato, detail: d.vibNoSustained ? "持続音（約1.6秒以上伸ばした音）がなかったため、ビブラートは評価できませんでした（0点）。" : "持続音のうち「あり」の割合は 約" + Math.round((d.vibHasRatio || 0) * 100) + "%でした（持続音 " + d.sustainedCount + "個）。" },
-            { label: "抑揚・アクセント", pts: score.dynamics, max: SCORE_CFG.maxDynamics, detail: "使った音域は約" + (Math.round(d.pitchRange * 10) / 10) + "半音（" + d.distinctCount + "種類の音）、音量の幅 約" + (Math.round(d.lvlRange * 100) / 100) + "、アクセントの山（音程 " + d.pitchAccentCount + "回 ・ 音量 " + d.levelAccentCount + "回）を検出しました。" },
-            { label: "間", pts: score.ma, max: SCORE_CFG.maxMa, detail: d.gapCount === 0 ? "フレーズの切れ目（休止）が検出できませんでした。" : "フレーズは " + d.phraseCount + "つ、休止は " + d.gapCount + "回（平均 約" + (Math.round((d.avgGapMs || 0) / 100) / 10).toFixed(1) + "秒）でした。" }
-          ];
+          var rows = score.items || [];
           var bars = document.createElement("div"); bars.className = "score-bars";
           rows.forEach(function(r){
             var row = document.createElement("div"); row.className = "score-bar-row";
@@ -4081,6 +4149,16 @@
             bars.appendChild(row);
           });
           box.appendChild(bars);
+          if (score.observe){
+            var ob = document.createElement("p"); ob.className = "score-detail";
+            ob.textContent = "観察：" + score.observe;
+            box.appendChild(ob);
+          }
+          if (score.improve && score.improve.length){
+            var im = document.createElement("p"); im.className = "score-detail";
+            im.textContent = "改善：" + score.improve.join(" ");
+            box.appendChild(im);
+          }
         }
         function anaRenderResult(blob, label, kind, result){
           anaLastResult = result;

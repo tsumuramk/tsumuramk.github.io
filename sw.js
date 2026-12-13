@@ -1,5 +1,5 @@
 /* 詩吟稽古アプリ Service Worker（GitHub Pages ルート配置） */
-const CACHE = 'shigin-keiko-v1';
+const CACHE = 'shigin-keiko-v2';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
