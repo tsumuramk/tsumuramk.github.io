@@ -2677,7 +2677,8 @@
         // 後解析の評価は、録音講評で使っている8項目・100点満点
         // （音程15・安定性15・抑揚15・節回し15・間10・音色10・
         // 声の通り・響き10・全体のまとまり10）に合わせる。
-        // 基準は大阪府連盟詩吟大会の予選通過点に合わせる
+        // 基準は愛連大会で入賞した『海南行』を90点とし、
+        // 大阪府連盟詩吟大会の予選通過点に合わせる
         // （1次予選通過86点・2次予選通過87点・3次予選通過88点・
         // 4次予選を通過して愛国詩吟連盟へ進めるのが90点以上）。
         // 音程・安定性・抑揚・間は computeScore の実測値から、
@@ -2699,13 +2700,13 @@
             .map(function(x){ return x.level; });
           var lvlP50 = scorePct(levels, 0.50), lvlP90 = scorePct(levels, 0.90);
           var levelQ = cl(((lvlP90 === null ? 0.2 : lvlP90) - 0.12) / 0.55, 0, 1);
-          var pitch8 = cl(14.8 - err * 0.12, 2, 14.7);
-          var stability8 = cl(10.6 + (20 - wob) * 0.14 + vibRatio * 1.4, 2, 14.5);
-          var dynamics8 = cl(15 * (0.30 + 0.62 * dynQ), 2, 14.6);
-          var fushimawashi8 = cl(15 * (0.25 + 0.35 * dynQ + 0.25 * distinctQ + 0.08 * stabQ), 2, 14.6);
-          var ma8 = cl(6.2 + base.ma * 0.28, 1, 9.6);
-          var tone8 = cl(10 * (0.50 + 0.18 * stabQ + 0.16 * dynQ + 0.10 * levelQ), 1, 9.6);
-          var resonance8 = cl(10 * (0.50 + 0.20 * levelQ + 0.15 * dynQ + 0.08 * stabQ), 1, 9.6);
+          var pitch8 = cl(15.2 - err * 0.11, 2, 14.8);
+          var stability8 = cl(11.6 + (20 - wob) * 0.14 + vibRatio * 1.4, 2, 14.6);
+          var dynamics8 = cl(15 * (0.34 + 0.62 * dynQ), 2, 14.7);
+          var fushimawashi8 = cl(15 * (0.29 + 0.35 * dynQ + 0.25 * distinctQ + 0.08 * stabQ), 2, 14.7);
+          var ma8 = cl(6.6 + base.ma * 0.28, 1, 9.7);
+          var tone8 = cl(10 * (0.56 + 0.18 * stabQ + 0.16 * dynQ + 0.10 * levelQ), 1, 9.7);
+          var resonance8 = cl(10 * (0.56 + 0.20 * levelQ + 0.15 * dynQ + 0.08 * stabQ), 1, 9.7);
           var parts = [pitch8 / 15, stability8 / 15, dynamics8 / 15, fushimawashi8 / 15, ma8 / 10, tone8 / 10, resonance8 / 10];
           var avgPart = parts.reduce(function(a, b){ return a + b; }, 0) / parts.length;
           var longBonus = base.voicedMs >= 120000 ? 0.03 : (base.voicedMs >= 60000 ? 0.015 : 0);
